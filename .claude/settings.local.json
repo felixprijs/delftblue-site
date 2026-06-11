@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd \"c:\\\\Users\\\\Felix\\\\OneDrive - Delft University of Technology\\\\Desktop\\\\claude programs\\\\delftblue-website\" && mkdir -p css js)",
+      "Bash(ls \"c:\\\\Users\\\\Felix\\\\.claude\\\\projects\\\\c--Users-Felix-OneDrive---Delft-University-of-Technology-Desktop-claude-programs-delftblue-website\\\\memory\\\\\")",
+      "Read(//c/Users/Felix/.claude/projects/c--Users-Felix-OneDrive---Delft-University-of-Technology-Desktop-claude-programs-delftblue-website/**)",
+      "Bash(npm init *)",
+      "Bash(npm i *)",
+      "Bash(npx playwright *)",
+      "Bash(node screenshot.js)",
+      "Bash(netstat -ano)",
+      "Bash(findstr \":3000\")",
+      "Bash(taskkill /PID 33644 /F)",
+      "PowerShell(Stop-Process -Id 33644 -Force)",
+      "Bash(node screenshot-sections.js)"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\Felix\\OneDrive - Delft University of Technology\\Desktop\\claude programs\\delftblue-website"
+    ]
+  }
+}

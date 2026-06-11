@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delft Blue Gin — Small Batch · Handcrafted · From Delft</title>
+  <meta name="description" content="Delft Blue Gin is a small-batch artisanal gin handcrafted in Delft, Netherlands. Inspired by the royal heritage of Willem of Oranje and the iconic Delft Blue pottery tradition.">
+  <meta name="theme-color" content="#0a1628">
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website">
+  <meta property="og:url"         content="https://delftbluegin.nl">
+  <meta property="og:title"       content="Delft Blue Gin — Small Batch · Handcrafted · From Delft">
+  <meta property="og:description" content="A classic dry gin commemorating the royal heritage of Delft. First batch now released.">
+  <meta property="og:image"       content="assets/nice.jpg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Delft Blue Gin — Small Batch · Handcrafted · From Delft">
+  <meta name="twitter:description" content="A classic dry gin commemorating the royal heritage of Delft.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Pinyon+Script&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS — loaded before site CSS so custom rules take precedence -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════ -->
+  <header>
+    <nav id="site-nav" role="navigation" aria-label="Main navigation">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo" aria-label="Delft Blue Gin — back to top">
+          <img id="nav-logo-img" src="" alt="Delft Blue Gin logo" width="140" height="40">
+        </a>
+        <ul class="nav-links" id="nav-links" role="list"></ul>
+        <button
+          class="nav-hamburger"
+          id="nav-hamburger"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile overlay menu -->
+  <div
+    class="mobile-menu"
+    id="mobile-menu"
+    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Navigation menu"
+  >
+    <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close navigation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24" aria-hidden="true">
+        <line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/>
+      </svg>
+    </button>
+    <nav aria-label="Mobile navigation">
+      <ul class="mobile-nav-links" id="mobile-nav-links" role="list"></ul>
+    </nav>
+    <p class="mobile-menu-tagline" aria-hidden="true">Small Batch · Handcrafted · Delft</p>
+  </div>
+
+  <main id="main-content">
+
+    <!-- ═══════════════════════════════════════
+         §1 — HERO  (dark)
+    ═══════════════════════════════════════ -->
+    <section id="hero" aria-label="Hero — Delft Blue Gin introduction">
+      <div class="hero-inner">
+        <div class="hero-badge" id="hero-badge" aria-label="Announcement"></div>
+        <a href="#" class="hero-logo-link" aria-label="Delft Blue Gin">
+          <img id="hero-logo" src="" alt="Delft Blue Gin" class="hero-logo" width="280" height="80">
+        </a>
+        <div class="hero-bottle-wrap">
+          <div id="hero-bottle-parallax" class="hero-bottle-parallax">
+            <img id="hero-bottle" src="" alt="" class="hero-bottle" width="240" height="455">
+          </div>
+        </div>
+        <p id="hero-tagline" class="hero-tagline"></p>
+      </div>
+      <div class="scroll-indicator" aria-hidden="true">
+        <div class="scroll-line"></div>
+        <svg class="scroll-chevron" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.5">
+          <polyline points="1,1 10,10 19,1"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Transition: dark navy → light porcelain -->
+    <div class="ornament-divider div-dark-light" aria-hidden="true">
+      <img class="ornament-mark" src="assets/dbmark.png" alt="">
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         §2 — OUR GIN  (light)
+    ═══════════════════════════════════════ -->
+    <section id="our-gin" class="section-light" aria-labelledby="our-gin-heading">
+      <div class="section-inner">
+        <!-- Two-column intro: nice.jpg left, heading + copy right -->
+        <div class="gin-intro-wrap fade-up">
+          <div class="gin-intro-img">
+            <img id="feature-img" src="" alt="" loading="lazy">
+          </div>
+          <div class="gin-intro-text">
+            <p class="script-intro" id="our-gin-script"></p>
+            <h2 id="our-gin-heading" class="section-heading"></h2>
+            <p class="section-intro" id="our-gin-intro"></p>
+          </div>
+        </div>
+        <div class="specs-row fade-up" id="specs-row" aria-label="Product specifications"></div>
+        <div class="tasting-grid fade-up" id="tasting-grid" aria-label="Tasting notes"></div>
+      </div>
+    </section>
+
+    <!-- Transition: light porcelain → dark navy -->
+    <div class="ornament-divider div-light-dark" aria-hidden="true">
+      <img class="ornament-mark light-mark" src="assets/dbmark.png" alt="">
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         §3 — OUR STORY  (dark)
+    ═══════════════════════════════════════ -->
+    <section id="our-story" class="story-section" aria-labelledby="our-story-heading">
+      <div class="section-inner">
+        <div class="story-inner">
+          <div class="story-text fade-up">
+            <p class="script-intro" id="our-story-script"></p>
+            <h2 id="our-story-heading" class="section-heading"></h2>
+            <div id="our-story-body" class="story-body"></div>
+          </div>
+          <div class="story-image fade-up" aria-hidden="true">
+            <div class="story-image-frame">
+              <img id="history-img" src="" alt="" loading="lazy" width="597" height="624">
+            </div>
+          </div>
+        </div>
+        <!-- Delft city photo gallery -->
+        <div class="story-gallery fade-up" aria-label="Photos of Delft">
+          <figure class="story-gallery-item story-gallery-item--bike">
+            <img id="bike-img" src="" alt="" loading="lazy">
+          </figure>
+          <figure class="story-gallery-item story-gallery-item--markt">
+            <img id="markt-img" src="" alt="" loading="lazy">
+          </figure>
+        </div>
+        <p id="story-gallery-text" class="story-gallery-desc fade-up"></p>
+      </div>
+    </section>
+
+    <!-- Transition: dark navy-mid → mid porcelain -->
+    <div class="ornament-divider div-dark-mid" aria-hidden="true">
+      <img class="ornament-mark" src="assets/dbmark.png" alt="">
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         §4 — BOTANICALS  (mid-light)
+    ═══════════════════════════════════════ -->
+    <section id="botanicals" class="section-mid" aria-labelledby="botanicals-heading">
+      <div class="section-inner">
+        <div class="section-header fade-up">
+          <p class="script-intro" id="botanicals-script"></p>
+          <h2 id="botanicals-heading" class="section-heading"></h2>
+          <p class="section-intro" id="botanicals-intro"></p>
+        </div>
+        <!-- Botanical chart: items I–V left | illustration center | items VI–X right -->
+        <div class="botanicals-chart fade-up">
+          <ol class="bot-list bot-list--left" id="botanicals-left" aria-label="Botanicals one through five"></ol>
+          <div class="bot-image">
+            <img id="botanicals-img" src="" alt="" loading="lazy" class="botanicals-image">
+          </div>
+          <ol class="bot-list bot-list--right" id="botanicals-right" aria-label="Botanicals six through ten"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transition: mid porcelain → light porcelain (chevron) -->
+    <div class="ornament-divider div-mid-light" aria-hidden="true">
+      <img class="ornament-mark" src="assets/dbmark.png" alt="">
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         §5 — WHERE TO BUY  (light)
+    ═══════════════════════════════════════ -->
+    <section id="where-to-buy" class="section-light" aria-labelledby="where-to-buy-heading">
+      <div class="section-inner">
+        <div class="section-header fade-up">
+          <p class="script-intro" id="where-script"></p>
+          <h2 id="where-to-buy-heading" class="section-heading"></h2>
+        </div>
+        <!-- Three-column panel: image | map | stockist list -->
+        <div class="where-panel fade-up">
+          <div class="where-panel-img">
+            <img id="liquorstore-img" src="" alt="" loading="lazy">
+          </div>
+          <div class="where-panel-map">
+            <div id="stockist-map" aria-label="Map showing stockist locations"></div>
+          </div>
+          <aside class="where-panel-list" aria-label="Stockist locations">
+            <ul id="stockists-list"></ul>
+          </aside>
+        </div>
+        <p class="stockist-cta fade-up" id="stockist-cta"></p>
+      </div>
+    </section>
+
+    <!-- Transition: light porcelain → dark navy -->
+    <div class="ornament-divider div-light-dark" aria-hidden="true">
+      <img class="ornament-mark light-mark" src="assets/dbmark.png" alt="">
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         §6 — INSTAGRAM  (dark navy-mid)
+    ═══════════════════════════════════════ -->
+    <section id="instagram" aria-labelledby="instagram-heading">
+      <div class="section-inner">
+        <div class="section-header fade-up">
+          <p class="script-intro" id="instagram-script"></p>
+          <h2 id="instagram-heading" class="section-heading"></h2>
+        </div>
+        <!-- INSTAGRAM FEED TILES
+             Replace this grid with your real embed widget when ready.
+             Each tile links to the Instagram profile as a placeholder. -->
+        <div class="instagram-grid fade-up" id="instagram-grid" aria-label="Instagram feed preview"></div>
+        <!-- END INSTAGRAM FEED TILES -->
+        <div class="instagram-cta-wrap fade-up">
+          <a id="instagram-cta-btn" href="https://instagram.com/delftbluegin" target="_blank" rel="noopener noreferrer" class="instagram-cta-btn" aria-label="Follow Delft Blue Gin on Instagram"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         §7 — CONTACT  (dark navy)
+    ═══════════════════════════════════════ -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="section-inner contact-inner">
+        <div class="contact-left fade-up">
+          <p class="script-intro" id="contact-script"></p>
+          <h2 id="contact-heading" class="section-heading"></h2>
+          <p id="contact-copy" class="section-intro"></p>
+          <address class="contact-address" id="contact-address"></address>
+        </div>
+        <div class="contact-right fade-up">
+          <form id="contact-form" novalidate aria-label="Contact form">
+            <div id="form-fields"></div>
+            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER  (dark)
+  ═══════════════════════════════════════ -->
+  <footer id="site-footer" aria-label="Site footer">
+    <div class="footer-inner">
+      <a href="#" class="footer-logo-link" aria-label="Delft Blue Gin — back to top">
+        <img id="footer-logo-img" src="" alt="Delft Blue Gin" loading="lazy" width="120" height="34">
+      </a>
+      <nav aria-label="Footer navigation">
+        <ul class="footer-nav" id="footer-nav" role="list"></ul>
+      </nav>
+      <p class="footer-copyright" id="footer-copyright"></p>
+    </div>
+  </footer>
+
+  <!-- Leaflet must load before main.js so L is defined -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/content.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
