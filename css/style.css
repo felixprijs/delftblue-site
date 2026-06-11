@@ -188,14 +188,14 @@ section { padding: var(--section-pad-v) 0; position: relative; overflow: hidden;
 header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; }
 
 #site-nav {
-  transition: background 0.4s var(--ease-in-out), box-shadow 0.4s var(--ease-in-out);
+  background: var(--porcelain);
+  border-bottom: 1px solid rgba(10, 22, 40, 0.08);
+  box-shadow: 0 2px 16px rgba(10, 22, 40, 0.06);
+  transition: box-shadow 0.3s var(--ease-in-out);
 }
 
 #site-nav.scrolled {
-  background: rgba(10, 22, 40, 0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 1px 0 var(--gold-dim), 0 4px 24px rgba(0,0,0,0.4);
+  box-shadow: 0 2px 24px rgba(10, 22, 40, 0.13);
 }
 
 .nav-inner {
@@ -208,7 +208,7 @@ header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; }
   gap: 20px;
 }
 
-.nav-logo img { width: 120px; height: auto; transition: opacity 0.2s; }
+.nav-logo img { width: 165px; height: auto; transition: opacity 0.2s; }
 .nav-logo:hover img { opacity: 0.8; }
 
 .nav-links { display: none; }
@@ -222,7 +222,7 @@ header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; }
   font-size: 0.85rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--cream-dim);
+  color: var(--navy-text);
   font-weight: 500;
   padding: 4px 0;
   position: relative;
@@ -234,10 +234,10 @@ header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; }
   position: absolute;
   bottom: -2px; left: 0;
   width: 0; height: 1px;
-  background: var(--gold);
+  background: var(--gold-on-light);
   transition: width 0.3s var(--ease-out-expo);
 }
-.nav-links li a:hover { color: var(--cream); }
+.nav-links li a:hover { color: var(--gold-on-light); }
 .nav-links li a:hover::after { width: 100%; }
 
 .nav-hamburger {
@@ -251,10 +251,12 @@ header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; }
 @media (min-width: 768px) { .nav-hamburger { display: none; } }
 
 .nav-hamburger span {
-  display: block; width: 24px; height: 1.5px; background: var(--cream);
-  transition: transform 0.35s var(--ease-out-expo), opacity 0.25s;
+  display: block; width: 24px; height: 1.5px; background: var(--navy);
+  transition: transform 0.35s var(--ease-out-expo), opacity 0.25s, background 0.2s;
   transform-origin: center;
 }
+/* When the menu overlay (dark navy) is open, the X bars must be light */
+.nav-hamburger.open span { background: var(--cream); }
 .nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
 .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
 .nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
@@ -706,36 +708,37 @@ header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; }
   margin-bottom: clamp(28px, 4vw, 40px);
 }
 
-/* Mobile order: map → image → list */
+/* Mobile/tablet order: map → image → list */
 .where-panel-map  { order: 1; }
 .where-panel-img  { order: 2; }
 .where-panel-list { order: 3; }
 
-@media (min-width: 640px) {
+/* Equal-height three-column grid only on desktop */
+@media (min-width: 1024px) {
   .where-panel {
     display: grid;
     grid-template-columns: 3fr 5fr 3fr;
     height: clamp(340px, 44vw, 500px); /* fixed row height = equal columns */
   }
-  /* Reset mobile ordering */
   .where-panel-img,
   .where-panel-map,
   .where-panel-list { order: 0; }
 }
 
-/* Left column: store photo — crops sides, never top/bottom */
-.where-panel-img {
-  overflow: hidden;
-  height: 240px; /* mobile */
-}
-@media (min-width: 640px) {
-  .where-panel-img { height: 100%; }
-}
+/* Mobile/tablet: full image at natural aspect ratio, no crop */
 .where-panel-img img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  object-position: center top; /* top preserved; bottom may trim if needed */
+  width: 100%; height: auto;
   display: block;
+}
+
+/* Desktop: fill the fixed grid row height, crop sides only */
+@media (min-width: 1024px) {
+  .where-panel-img { overflow: hidden; height: 100%; }
+  .where-panel-img img {
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
 }
 
 /* Centre column: Leaflet map fills the grid cell */
@@ -754,7 +757,7 @@ header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; }
   background: var(--porcelain);
 }
 /* Desktop: live inside a flex column that stretches to the grid row height */
-@media (min-width: 640px) {
+@media (min-width: 1024px) {
   #stockist-map { flex: 1; height: 100%; min-height: 0; }
 }
 
@@ -816,7 +819,7 @@ header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; }
   background: rgba(244, 247, 251, 0.6);
   overflow-y: auto;
 }
-@media (max-width: 639px) {
+@media (max-width: 1023px) {
   .where-panel-list { border-left: none; border-top: 1px solid var(--border-light); }
 }
 
